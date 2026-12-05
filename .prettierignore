@@ -1,0 +1,5 @@
+node_modules
+coverage
+swagger.json
+package-lock.json
+prisma/migrations
