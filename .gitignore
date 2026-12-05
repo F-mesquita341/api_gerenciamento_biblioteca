@@ -1,0 +1,10 @@
+node_modules/
+coverage/
+.env
+*.db
+*.db-journal
+prisma/*.db*
+npm-debug.log*
+.DS_Store
+.vscode/
+.idea/
