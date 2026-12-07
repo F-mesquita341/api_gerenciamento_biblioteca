@@ -28,6 +28,16 @@ class EmprestimoRepository {
     throw new Error('Método não implementado');
   }
 
+  /** Indica se o livro possui qualquer empréstimo (em aberto ou devolvido). */
+  async existePorLivro(livroId) {
+    throw new Error('Método não implementado');
+  }
+
+  /** Indica se o usuário possui qualquer empréstimo (em aberto ou devolvido). */
+  async existePorUsuario(usuarioId) {
+    throw new Error('Método não implementado');
+  }
+
   /**
    * Persiste um novo empréstimo e atualiza o estoque do livro na mesma transação.
    * @param {import('../entities/Emprestimo')} emprestimo
