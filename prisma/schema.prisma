@@ -1,0 +1,59 @@
+// Schema do banco de dados (SQLite via Prisma).
+// Documentação: https://www.prisma.io/docs/orm/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Livro {
+  id                   Int          @id @default(autoincrement())
+  titulo               String
+  autor                String
+  isbn                 String       @unique
+  categoria            String?
+  quantidadeDisponivel Int          @default(0)
+  createdAt            DateTime     @default(now())
+  updatedAt            DateTime     @updatedAt
+  emprestimos          Emprestimo[]
+
+  @@map("livros")
+}
+
+model Usuario {
+  id          Int          @id @default(autoincrement())
+  nome        String
+  matricula   String       @unique
+  email       String       @unique
+  /// ALUNO | PROFESSOR (validado na entidade de domínio)
+  tipo        String
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  emprestimos Emprestimo[]
+
+  @@map("usuarios")
+}
+
+model Emprestimo {
+  id                    Int       @id @default(autoincrement())
+  livroId               Int
+  usuarioId             Int
+  dataEmprestimo        DateTime  @default(now())
+  dataDevolucaoPrevista DateTime
+  dataDevolucao         DateTime?
+  /// ATIVO | DEVOLVIDO (ATRASADO é calculado pela data prevista)
+  status                String    @default("ATIVO")
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  livro   Livro   @relation(fields: [livroId], references: [id], onDelete: Restrict)
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+
+  @@index([usuarioId, status])
+  @@index([livroId, status])
+  @@map("emprestimos")
+}
