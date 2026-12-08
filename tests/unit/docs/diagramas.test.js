@@ -21,7 +21,8 @@ const codigo = arquivosJs(SRC)
   .join('\n');
 
 function blocoMermaid(arquivo) {
-  const texto = fs.readFileSync(path.join(RAIZ, 'docs', arquivo), 'utf8');
+  // Normaliza CRLF → LF para o teste funcionar em qualquer configuração de Git.
+  const texto = fs.readFileSync(path.join(RAIZ, 'docs', arquivo), 'utf8').replace(/\r\n/g, '\n');
   return [...texto.matchAll(/```mermaid\n([\s\S]*?)```/g)].map((m) => m[1]).join('\n');
 }
 
