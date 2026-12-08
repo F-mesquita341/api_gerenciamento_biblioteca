@@ -6,10 +6,10 @@ escolar. Foi feita em **Node.js + Express** seguindo **Clean Architecture**, **S
 
 ## Integrantes
 
-| Nome                    | GitHub                                             |
-| ----------------------- | -------------------------------------------------- |
-| Felipe Mesquita Pinto   | [@F-mesquita341](https://github.com/F-mesquita341) |
-| Wheverson de Abreu Lima | —                                                  |
+| Nome                    | GitHub                                                             |
+| ----------------------- | ------------------------------------------------------------------ |
+| Felipe Mesquita Pinto   | [@F-mesquita341](https://github.com/F-mesquita341)                 |
+| Wheverson de Abreu Lima | [@wheversonlima04-cloud](https://github.com/wheversonlima04-cloud) |
 
 ## Tema e regras de negócio
 
