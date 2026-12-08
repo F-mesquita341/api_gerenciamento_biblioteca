@@ -207,6 +207,11 @@ commits separados:
 
 Passo a passo, saídas do Jest e o que mudou na refatoração: **[docs/TDD.md](docs/TDD.md)**.
 
+## Checklist de requisitos
+
+Cada critério da avaliação, com a evidência correspondente e o resultado da verificação final
+em um clone limpo: **[docs/CHECKLIST.md](docs/CHECKLIST.md)**.
+
 ## Documentação Swagger
 
 - Interface: **http://localhost:3000/api-docs**
@@ -250,7 +255,7 @@ tests/
 ├── integration/            # Repositórios e rotas (Supertest)
 ├── helpers/                # Fábricas de dados para os testes
 └── setup/                  # Banco de teste, limpeza entre testes
-docs/                       # Padrões, TDD e diagramas UML
+docs/                       # Padrões, TDD, checklist e diagramas UML
 swagger.js / swagger.json   # Geração e especificação OpenAPI
 ```
 
@@ -289,7 +294,11 @@ swagger.js / swagger.json   # Geração e especificação OpenAPI
 - Cada etapa foi desenvolvida em uma branch `feature/*` e integrada na `main` com merge
   (`--no-ff`), mantendo o histórico de cada funcionalidade.
 - As mensagens seguem o padrão _Conventional Commits_ (`feat`, `test`, `docs`, `chore`...).
+- As etapas 9 e 10 foram integradas por Pull Request no GitHub
+  ([#1](https://github.com/F-mesquita341/api_gerenciamento_biblioteca/pull/1) e
+  [#2](https://github.com/F-mesquita341/api_gerenciamento_biblioteca/pull/2)).
 - Os commits estão divididos entre os dois integrantes.
+- O `.gitattributes` mantém as quebras de linha em LF em qualquer sistema operacional.
 
 | Branch                         | Conteúdo                                                   |
 | ------------------------------ | ---------------------------------------------------------- |
@@ -302,3 +311,4 @@ swagger.js / swagger.json   # Geração e especificação OpenAPI
 | `feature/testes-integracao`    | Testes de integração das rotas com Supertest               |
 | `feature/swagger`              | Documentação OpenAPI em `/api-docs`                        |
 | `feature/documentacao`         | Diagramas UML, padrões e README                            |
+| `feature/checklist-final`      | Verificação final e checklist de requisitos                |
