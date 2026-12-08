@@ -1,0 +1,7 @@
+# Mantém quebras de linha LF em qualquer sistema (inclusive Windows com core.autocrlf=true).
+# Sem isso, o Prettier, o teste dos diagramas e o swagger.json gerado acusam diferenças.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.db binary
